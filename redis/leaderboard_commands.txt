@@ -1,0 +1,13 @@
+# Create a sorted set ranking products by price
+ZADD product:price_leaderboard 1299.99 "Laptop" 249.99 "Ergonomic Chair" 89.99 "Coffee Maker" 49.99 "Wireless Mouse" 19.99 "USB-C Cable" 14.99 "Novel"
+
+# Return products ordered by highest price first
+ZREVRANGE product:price_leaderboard 0 -1 WITHSCORES
+
+# Expected ranking:
+# 1. Laptop - 1299.99
+# 2. Ergonomic Chair - 249.99
+# 3. Coffee Maker - 89.99
+# 4. Wireless Mouse - 49.99
+# 5. USB-C Cable - 19.99
+# 6. Novel - 14.99

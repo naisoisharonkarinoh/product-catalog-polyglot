@@ -1,0 +1,9 @@
+# Terminal 1
+SUBSCRIBE inventory
+
+# Terminal 2
+PUBLISH inventory "inventory update: stock for Laptop changed to 17"
+
+# Expected output:
+# - Terminal 1 receives the published message in real time
+# - Pub/Sub supports low-latency broadcast notifications to multiple subscribers

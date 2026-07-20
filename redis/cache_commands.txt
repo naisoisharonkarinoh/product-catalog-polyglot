@@ -1,0 +1,9 @@
+# Cache the catalog product count for 5 minutes
+SET catalog:product_count 6
+EXPIRE catalog:product_count 300
+GET catalog:product_count
+TTL catalog:product_count
+
+# Expected behavior:
+# - GET returns the cached value 6 after the key is created
+# - TTL shows the remaining lifetime in seconds
